@@ -1,10 +1,333 @@
-#root {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 2rem;
-  text-align: center;
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=DM+Sans:wght@400;500;600;700&display=swap');
+ 
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
-
+ 
+body {
+  font-family: 'DM Sans', sans-serif;
+  min-height: 100vh;
+  background: #f5f2ee;
+  color: #1a1a1a;
+}
+ 
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+}
+ 
+/* ---- Header ---- */
+ 
+.header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+ 
+.header h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(36px, 7vw, 56px);
+  font-weight: 700;
+  letter-spacing: -1.5px;
+  line-height: 1;
+  color: #1a1a1a;
+}
+ 
+.header h1 .dot {
+  font-style: italic;
+  color: #b8a089;
+}
+ 
+.header p {
+  font-size: 15px;
+  color: #999;
+  margin-top: 8px;
+}
+ 
+/* ---- Card ---- */
+ 
 .card {
-  padding: 2em;
+  width: 100%;
+  max-width: 440px;
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+  border-radius: 28px;
+  padding: 36px 28px;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.06);
+}
+ 
+/* ---- Progress dots ---- */
+ 
+.progress-dots {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin-bottom: 28px;
+}
+ 
+.progress-dot {
+  height: 8px;
+  border-radius: 999px;
+  background: #ddd;
+  width: 8px;
+  transition: all 0.3s ease;
+}
+ 
+.progress-dot.active {
+  background: #1a1a1a;
+}
+ 
+.progress-dot.current {
+  width: 28px;
+  background: #1a1a1a;
+}
+ 
+/* ---- Step animation ---- */
+ 
+.step-content {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: all 0.4s ease;
+}
+ 
+.step-content.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+ 
+/* ---- Section labels ---- */
+ 
+.section-label {
+  margin-bottom: 20px;
+  text-align: left;
+}
+ 
+.section-label h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px;
+  font-weight: 700;
+  color: #1a1a1a;
+  letter-spacing: -0.5px;
+}
+ 
+.section-label p {
+  font-size: 14px;
+  color: #888;
+  margin-top: 6px;
+}
+ 
+/* ---- Chip select grid ---- */
+ 
+.chip-grid {
+  display: grid;
+  gap: 10px;
+}
+ 
+.chip-grid.cols-1 {
+  grid-template-columns: 1fr;
+}
+ 
+.chip-grid.cols-2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+ 
+.chip-grid.cols-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+ 
+.chip {
+  padding: 14px 10px;
+  border-radius: 16px;
+  border: 2px solid transparent;
+  background: rgba(255, 255, 255, 0.6);
+  color: #1a1a1a;
+  font-size: 14px;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  backdrop-filter: blur(10px);
+}
+ 
+.chip:hover {
+  background: rgba(255, 255, 255, 0.85);
+}
+ 
+.chip.selected {
+  border-color: #1a1a1a;
+  background: #1a1a1a;
+  color: #fff;
+}
+ 
+.chip .chip-emoji {
+  font-size: 20px;
+}
+ 
+/* ---- Input ---- */
+ 
+.pinterest-input {
+  width: 100%;
+  padding: 16px 18px;
+  border-radius: 16px;
+  border: 2px solid #e8e8e8;
+  background: rgba(255, 255, 255, 0.8);
+  font-size: 15px;
+  font-family: 'DM Sans', sans-serif;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+ 
+.pinterest-input:focus {
+  border-color: #1a1a1a;
+}
+ 
+/* ---- Buttons ---- */
+ 
+.btn-next {
+  width: 100%;
+  margin-top: 24px;
+  padding: 18px;
+  border: none;
+  border-radius: 16px;
+  font-size: 16px;
+  font-weight: 700;
+  font-family: 'DM Sans', sans-serif;
+  color: #fff;
+  background: #1a1a1a;
+  cursor: pointer;
+  letter-spacing: 0.3px;
+  transition: all 0.2s ease;
+}
+ 
+.btn-next:hover {
+  background: #333;
+}
+ 
+.btn-next:disabled {
+  color: #aaa;
+  background: #e8e8e8;
+  cursor: not-allowed;
+}
+ 
+.btn-back {
+  display: block;
+  margin: 12px auto 0;
+  background: none;
+  border: none;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  color: #999;
+  cursor: pointer;
+  padding: 8px;
+}
+ 
+.btn-back:hover {
+  color: #555;
+}
+ 
+.btn-reset {
+  width: 100%;
+  margin-top: 24px;
+  padding: 18px;
+  border: 2px solid #1a1a1a;
+  border-radius: 16px;
+  font-size: 16px;
+  font-weight: 700;
+  font-family: 'DM Sans', sans-serif;
+  color: #1a1a1a;
+  background: transparent;
+  cursor: pointer;
+  letter-spacing: 0.3px;
+  transition: all 0.2s ease;
+}
+ 
+.btn-reset:hover {
+  background: #1a1a1a;
+  color: #fff;
+}
+ 
+/* ---- Result ---- */
+ 
+.result-icon {
+  text-align: center;
+  margin-bottom: 28px;
+}
+ 
+.result-icon .emoji {
+  font-size: 48px;
+  margin-bottom: 8px;
+}
+ 
+.result-icon h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 32px;
+  font-weight: 700;
+  color: #1a1a1a;
+}
+ 
+.result-outfit {
+  background: #1a1a1a;
+  border-radius: 20px;
+  padding: 28px;
+  margin-bottom: 16px;
+}
+ 
+.result-outfit-line {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.6;
+  padding: 6px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+ 
+.result-outfit-line:first-child {
+  color: #fff;
+  font-size: 17px;
+  font-weight: 600;
+}
+ 
+.result-outfit-line:last-child {
+  border-bottom: none;
+}
+ 
+.result-tips {
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  padding: 24px;
+}
+ 
+.result-tips h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px;
+  margin-bottom: 14px;
+  color: #1a1a1a;
+}
+ 
+.result-tips p {
+  font-size: 14px;
+  color: #555;
+  line-height: 1.7;
+  margin: 8px 0;
+}
+ 
+/* ---- Footer ---- */
+ 
+.footer {
+  margin-top: 28px;
+  font-size: 13px;
+  color: #bbb;
+  font-style: italic;
 }
